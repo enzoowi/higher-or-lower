@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who is More Famous?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <!-- Optional for icons if needed later, but using CSS for now -->
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Score Board -->
+        <div class="score-board">
+            <div class="score-item">
+                <span class="label">Streak</span>
+                <span id="current-score" class="value">0</span>
+            </div>
+            <div class="score-item">
+                <span class="label">High Score</span>
+                <span id="high-score" class="value">0</span>
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div class="game-area">
+
+            <!-- Left Card (Current Winner/Base) -->
+            <div class="card" id="card-left">
+                <div class="card-bg"></div>
+                <div class="card-content">
+                    <h2 class="name" id="name-left">Name A</h2>
+                    <p class="type" id="type-left">Person</p>
+                    <div class="fame-stat visible">
+                        <span class="count" id="score-left">0</span>
+                        <span class="label">Monthly Searches</span>
+                    </div>
+                </div>
+                <div class="overlay"></div>
+            </div>
+
+            <!-- VS Circle -->
+            <div class="vs-circle">
+                <span>VS</span>
+            </div>
+
+            <!-- Right Card (Challenger) -->
+            <div class="card interactive" id="card-right" onclick="handleGuess('right')">
+                <div class="card-bg"></div>
+                <div class="card-content">
+                    <h2 class="name" id="name-right">Name B</h2>
+                    <p class="type" id="type-right">Company</p>
+
+                    <div class="fame-stat hidden" id="stat-right-container">
+                        <span class="count" id="score-right">0</span>
+                        <span class="label">Monthly Searches</span>
+                    </div>
+
+                    <div class="actions" id="actions-right">
+                        <button class="btn-guess" onclick="handleGuess(true, event)">More Famous <span
+                                class="arrow">↑</span></button>
+                        <button class="btn-guess" onclick="handleGuess(false, event)">Less Famous <span
+                                class="arrow">↓</span></button>
+                    </div>
+                </div>
+                <div class="overlay"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="game-over-modal" class="modal hidden">
+        <div class="modal-content">
+            <h1>Game Over!</h1>
+            <p>You guessed correctly <span id="final-score">0</span> times.</p>
+            <button class="btn-primary" onclick="restartGame()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
